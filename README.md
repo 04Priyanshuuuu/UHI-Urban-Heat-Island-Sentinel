@@ -104,10 +104,12 @@ models/
 
 ## Screenshots
 
-(Add dashboard screenshots here)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/23141aa9-74d2-4e56-9213-6c22a8422a12" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/857f4f26-1695-498f-a350-ab4608a4f1aa" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d8e95f9e-a347-431c-8d35-1b0ef0527569" />
+
+
 
 ---
 
-## License
 
-MIT
