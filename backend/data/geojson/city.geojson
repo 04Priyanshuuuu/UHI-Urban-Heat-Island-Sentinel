@@ -1,0 +1,167 @@
+{
+  "type": "FeatureCollection",
+  "name": "UHI Sentinel City Thermal Zones",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "neighborhood": "Downtown",
+        "temperature": 56.8,
+        "heatIndex": 9.2,
+        "priorityScore": 92
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.548, 23.008],
+            [72.574, 23.007],
+            [72.583, 23.023],
+            [72.572, 23.039],
+            [72.545, 23.036],
+            [72.536, 23.021],
+            [72.548, 23.008]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "neighborhood": "Northview",
+        "temperature": 54.1,
+        "heatIndex": 8.7,
+        "priorityScore": 87
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.533, 23.041],
+            [72.562, 23.043],
+            [72.575, 23.061],
+            [72.561, 23.078],
+            [72.527, 23.072],
+            [72.518, 23.054],
+            [72.533, 23.041]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "neighborhood": "Eastwood",
+        "temperature": 53.6,
+        "heatIndex": 8.3,
+        "priorityScore": 83
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.597, 22.998],
+            [72.635, 23.004],
+            [72.647, 23.025],
+            [72.629, 23.046],
+            [72.592, 23.038],
+            [72.584, 23.016],
+            [72.597, 22.998]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "neighborhood": "Riverfront",
+        "temperature": 49.3,
+        "heatIndex": 7.1,
+        "priorityScore": 71
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.574, 23.025],
+            [72.596, 23.026],
+            [72.604, 23.042],
+            [72.591, 23.056],
+            [72.568, 23.052],
+            [72.562, 23.037],
+            [72.574, 23.025]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "neighborhood": "Westhill",
+        "temperature": 47.2,
+        "heatIndex": 5.8,
+        "priorityScore": 58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.497, 22.996],
+            [72.531, 22.999],
+            [72.539, 23.019],
+            [72.524, 23.037],
+            [72.493, 23.032],
+            [72.484, 23.012],
+            [72.497, 22.996]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "neighborhood": "Southpark",
+        "temperature": 44.6,
+        "heatIndex": 5.2,
+        "priorityScore": 52
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.552, 22.965],
+            [72.584, 22.968],
+            [72.592, 22.99],
+            [72.574, 23.006],
+            [72.543, 23.0],
+            [72.535, 22.98],
+            [72.552, 22.965]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "neighborhood": "Lakeside",
+        "temperature": 41.6,
+        "heatIndex": 4.6,
+        "priorityScore": 46
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.512, 22.978],
+            [72.542, 22.98],
+            [72.548, 22.999],
+            [72.532, 23.014],
+            [72.504, 23.008],
+            [72.494, 22.991],
+            [72.512, 22.978]
+          ]
+        ]
+      }
+    }
+  ]
+}

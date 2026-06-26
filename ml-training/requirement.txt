@@ -1,0 +1,11 @@
+earthengine-api
+geemap
+numpy
+pandas
+scikit-learn
+xgboost
+shap
+joblib
+matplotlib
+rasterio
+geopandas

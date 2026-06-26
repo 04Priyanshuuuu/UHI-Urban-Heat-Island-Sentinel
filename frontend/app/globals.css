@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 54% 6%;
+    --foreground: 191 80% 94%;
+    --card: 213 48% 10%;
+    --card-foreground: 191 80% 94%;
+    --primary: 191 100% 48%;
+    --primary-foreground: 213 54% 6%;
+    --secondary: 218 42% 16%;
+    --secondary-foreground: 191 80% 94%;
+    --muted: 216 34% 14%;
+    --muted-foreground: 200 26% 68%;
+    --accent: 184 100% 38%;
+    --accent-foreground: 213 54% 6%;
+    --destructive: 0 82% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 199 68% 20%;
+    --input: 199 68% 20%;
+    --ring: 191 100% 48%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(0, 194, 255, 0.18), transparent 30rem),
+      radial-gradient(circle at 80% 10%, rgba(0, 255, 194, 0.12), transparent 24rem),
+      linear-gradient(135deg, #03111f 0%, #061a2d 46%, #020813 100%);
+  }
+}
+
+@layer components {
+  .sentinel-panel {
+    @apply border border-cyan-400/20 bg-slate-950/60 shadow-panel backdrop-blur-xl;
+  }
+
+  .sentinel-header {
+    @apply border-b border-cyan-400/15 bg-cyan-300/5 px-4 py-3;
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.08) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .leaflet-container {
+    width: 100%;
+    height: 100%;
+    background: #061827;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  }
+
+  .leaflet-control-attribution {
+    display: none;
+  }
+
+  .leaflet-tile {
+    filter: saturate(0.65) contrast(1.1) brightness(0.65) hue-rotate(165deg);
+  }
+
+  .leaflet-tooltip.sentinel-tooltip {
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    background: rgba(2, 8, 23, 0.86);
+    color: #e0faff;
+    box-shadow: 0 0 22px rgba(6, 182, 212, 0.28);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .leaflet-tooltip-top::before,
+  .leaflet-tooltip-bottom::before,
+  .leaflet-tooltip-left::before,
+  .leaflet-tooltip-right::before {
+    border: none;
+  }
+
+  .writing-mode-vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
