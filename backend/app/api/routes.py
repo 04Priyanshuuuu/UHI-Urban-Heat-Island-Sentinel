@@ -7,6 +7,12 @@ from app.services.heatmap_service import load_heatmap
 from app.ml.model_service import predict_temperature
 from app.optimization.intervention_service import simulate_intervention
 from app.ml.shap_service import get_shap_values
+import traceback
+from fastapi.responses import FileResponse
+from pathlib import Path
+from fastapi.responses import StreamingResponse
+from app.services.raster_service import create_png
+
 
 
 router = APIRouter()
@@ -37,6 +43,12 @@ def predict(features: Features):
             ndvi=features.ndvi,
             ndbi=features.ndbi,
             ndwi=features.ndwi,
+            albedo=features.albedo,
+            air_temp=features.air_temp,
+            humidity=features.humidity,
+            wind_speed=features.wind_speed,
+            elevation=features.elevation,
+            slope=features.slope,
         )
 
         shap_values = get_shap_values()
@@ -44,12 +56,15 @@ def predict(features: Features):
         return PredictionResponse(
             predicted_temperature=temperature,
             shap_values=shap_values,
-            top_heat_drivers=shap_values[:2],
+            top_heat_drivers=shap_values[:3],
             model="XGBoost",
             unit="°C",
         )
 
+  
+
     except Exception as e:
+        traceback.print_exc()
         raise HTTPException(
             status_code=500,
             detail=str(e),
@@ -62,7 +77,11 @@ def simulate(request: InterventionRequest):
 
         return result
 
+    
+
+
     except Exception as e:
+        traceback.print_exc()
         raise HTTPException(
             status_code=500,
             detail=str(e),
@@ -83,3 +102,47 @@ def heatmap():
 @router.get("/dashboard")
 def dashboard():
     return get_dashboard()
+
+@router.get("/raster")
+def get_raster():
+
+    raster = (
+        Path(__file__)
+        .resolve()
+        .parents[2]
+        / "data"
+        / "raster"
+        / "ahmedabad_feature_stack.tif"
+    )
+
+    if not raster.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Raster not found"
+        )
+
+    return FileResponse(
+        raster,
+        media_type="image/tiff",
+        filename="ahmedabad_feature_stack.tif",
+    )
+
+
+@router.get("/raster-image")
+def raster_image():
+
+    raster = (
+        Path(__file__)
+        .resolve()
+        .parents[2]
+        / "data"
+        / "raster"
+        / "ahmedabad_feature_stack.tif"
+    )
+
+    png = create_png(raster)
+
+    return StreamingResponse(
+        png,
+        media_type="image/png",
+    )

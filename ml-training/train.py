@@ -26,21 +26,40 @@ def load_data():
     df = pd.read_csv(DATA_PATH)
 
     df = df.dropna()
+    df = df.drop_duplicates()
+    df = df.sample(frac=1, random_state=42).reset_index(drop=True)
 
-    required_columns = [
-        "NDVI",
-        "NDBI",
-        "NDWI",
-        "LST",
+    return df[
+        [
+            "NDVI",
+            "NDBI",
+            "NDWI",
+            "ALBEDO",
+            "AIR_TEMP",
+            "HUMIDITY",
+            "WIND_SPEED",
+            "ELEVATION",
+            "SLOPE",
+            "LST",
+        ]
     ]
-
-    df = df[required_columns]
-
-    return df
 
 
 def prepare_data(df):
-    X = df[["NDVI", "NDBI", "NDWI"]]
+
+    X = df[
+        [
+            "NDVI",
+            "NDBI",
+            "NDWI",
+            "ALBEDO",
+            "AIR_TEMP",
+            "HUMIDITY",
+            "WIND_SPEED",
+            "ELEVATION",
+            "SLOPE",
+        ]
+    ]
 
     y = df["LST"]
 
@@ -49,16 +68,22 @@ def prepare_data(df):
         y,
         test_size=0.2,
         random_state=42,
+        shuffle=True,
     )
+
 
 
 def build_model():
     return XGBRegressor(
-        n_estimators=300,
-        learning_rate=0.05,
-        max_depth=6,
+        n_estimators=500,
+        learning_rate=0.03,
+        max_depth=5,
+        min_child_weight=3,
         subsample=0.8,
         colsample_bytree=0.8,
+        gamma=0.1,
+        reg_alpha=0.1,
+        reg_lambda=1.0,
         objective="reg:squarederror",
         random_state=42,
     )

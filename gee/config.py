@@ -19,6 +19,9 @@ END_DATE = "2025-06-30"
 # --------------------------------------------------
 
 LANDSAT_COLLECTION = "LANDSAT/LC08/C02/T1_L2"
+ERA5_COLLECTION = "ECMWF/ERA5_LAND/HOURLY"
+
+SRTM_DATASET = "USGS/SRTMGL1_003"
 
 # --------------------------------------------------
 # Export Settings

@@ -19,6 +19,12 @@ def predict_temperature(
     ndvi: float,
     ndbi: float,
     ndwi: float,
+    albedo: float,
+    air_temp: float,
+    humidity: float,
+    wind_speed: float,
+    elevation: float,
+    slope: float,
 ) -> float:
 
     features = pd.DataFrame(
@@ -27,6 +33,12 @@ def predict_temperature(
                 "NDVI": ndvi,
                 "NDBI": ndbi,
                 "NDWI": ndwi,
+                "ALBEDO": albedo,
+                "AIR_TEMP": air_temp,
+                "HUMIDITY": humidity,
+                "WIND_SPEED": wind_speed,
+                "ELEVATION": elevation,
+                "SLOPE": slope,
             }
         ]
     )

@@ -3,9 +3,11 @@ export type UrbanHeatFeatures = {
   ndbi: number;
   ndwi: number;
   albedo: number;
+  air_temp: number;
   humidity: number;
   wind_speed: number;
-  building_density: number;
+  elevation: number;
+  slope: number;
 };
 
 export type FeatureImpact = {
@@ -110,13 +112,21 @@ export async function simulateIntervention(
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      ndvi: 0.45,
-      ndbi: 0.12,
-      ndwi: 0.08,
-      tree_increase: scenario.ndvi_delta ?? 0,
-      cool_roof_increase: Math.abs(scenario.ndbi_delta ?? 0),
-      waterbody_increase: scenario.ndwi_delta ?? 0,
-    }),
+        ndvi: 0.45,
+        ndbi: 0.12,
+        ndwi: 0.08,
+
+        albedo: 0.18,
+        air_temp: 31.2,
+        humidity: 16.5,
+        wind_speed: 1.8,
+        elevation: 55,
+        slope: 2.3,
+
+        tree_increase: scenario.ndvi_delta ?? 0,
+        cool_roof_increase: Math.abs(scenario.ndbi_delta ?? 0),
+        waterbody_increase: scenario.ndwi_delta ?? 0,
+      }),
   });
 
   if (!response.ok) {
